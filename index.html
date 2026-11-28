@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Challenge Arena — Test phản xạ & Xây cầu</title>
+<meta name="description" content="Thử thách tốc độ phản xạ và xây cây cầu tiết kiệm nhất. Đăng nhập Google, lưu thành tích và cạnh tranh trên bảng xếp hạng Challenge Arena.">
+<meta name="theme-color" content="#080b16">
+<meta property="og:title" content="Challenge Arena">
+<meta property="og:description" content="Chơi thử thách phản xạ và xây cầu, cạnh tranh trên bảng xếp hạng.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#080b16;--panel:#11182b;--panel2:#17213a;--line:#283653;--text:#eef3ff;--muted:#9eaccb;--cyan:#43e7ff;--purple:#9b7bff;--green:#54f0a5;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#18264b 0,transparent 34%),radial-gradient(circle at 90% 15%,#251849 0,transparent 30%),var(--bg);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Arial}
+.wrap{max-width:1120px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:22px;letter-spacing:.08em}.brand b{color:var(--cyan)}button{border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer;color:#06101b;background:linear-gradient(100deg,var(--cyan),#9af7ff)}button:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:#202b45;color:var(--text);border:1px solid var(--line)}.user{color:var(--muted);font-size:14px}.hero{padding:42px 0 25px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.16em;font-size:12px}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:10px 0}.hero p{color:var(--muted);max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.card{background:linear-gradient(160deg,#151f36,#0f1526);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 55px #0004}.card h2{margin:4px 0 8px}.muted{color:var(--muted)}.tag{display:inline-block;color:var(--cyan);background:#153044;padding:5px 9px;border-radius:99px;font-size:12px;font-weight:800}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.tabs button{background:#1a2540;color:var(--muted);border:1px solid var(--line)}.tabs button.active{background:var(--cyan);color:#06101b}
+.screen{height:235px;border-radius:16px;background:#9d263b;display:grid;place-items:center;text-align:center;margin:16px 0;padding:20px;user-select:none;cursor:pointer;border:1px solid #ffffff22}.screen.wait{background:#9d263b}.screen.ready{background:#18a96d}.screen.done{background:#202b45;cursor:default}.screen strong{font-size:clamp(22px,4vw,34px)}.screen small{display:block;color:#ffffffcc}
+.statrow{display:flex;gap:12px;flex-wrap:wrap}.stat{background:#0b1120;border:1px solid var(--line);border-radius:12px;padding:12px 15px;flex:1;min-width:110px}.stat b{display:block;font-size:23px;color:var(--cyan)}
+input,select{background:#0b1120;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;margin:6px 0 12px}
+.board{width:100%;border-collapse:collapse;margin-top:12px}.board th,.board td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.board th{color:var(--muted);font-size:13px}.you{color:var(--green);font-weight:800}
+.bridge{height:190px;background:linear-gradient(#17365a 0 48%,#0d5271 49% 100%);border-radius:15px;position:relative;overflow:hidden;margin:15px 0;border:1px solid #2b5d7d}
+.bank{position:absolute;bottom:0;height:75px;width:18%;background:#47556b}.bank.left{left:0}.bank.right{right:0}
+.deck{position:absolute;left:17%;right:17%;height:10px;bottom:73px;background:#e8c77b;box-shadow:0 0 12px #f7dc9a}
+.support{position:absolute;bottom:8px;width:9px;height:62px;background:#c6d6e8;transform-origin:bottom}
+.car{position:absolute;bottom:83px;left:18%;font-size:27px;transition:left 1.4s linear}
+.footer{margin:25px 0;color:#7282a4;font-size:13px}.hidden{display:none!important}.note{font-size:13px;color:#9eaccb;background:#0b1120;border:1px solid var(--line);padding:12px;border-radius:12px}
+@media(max-width:600px){.wrap{padding:16px}.hero{padding-top:28px}.screen{height:190px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">⚡ CHALLENGE <b>ARENA</b></div><div><span id="user" class="user">Chưa đăng nhập</span> <button id="login">Đăng nhập Google</button><button id="logout" class="ghost hidden">Đăng xuất</button></div></header>
+<section class="hero"><div class="eyebrow">PLAY • COMPETE • CLIMB THE RANKS</div><h1>Thử thách giới hạn<br><span style="color:var(--cyan)">của bạn.</span></h1><p>Đo tốc độ phản xạ và thiết kế cây cầu tiết kiệm nhất. Đăng nhập Google để lưu thành tích và cạnh tranh trên bảng xếp hạng.</p></section>
+<nav class="tabs"><button class="active" data-tab="reaction">⚡ Test phản xạ</button><button data-tab="bridge">🌉 Xây cầu</button><button data-tab="leaderboard">🏆 Bảng xếp hạng</button></nav>
+<section id="reaction" class="grid">
+<div class="card"><span class="tag">GAME 01</span><h2>Reaction Speed</h2><p class="muted">Chờ màn hình chuyển xanh rồi bấm nhanh nhất có thể. Đừng bấm sớm nhé!</p>
+<div id="reactScreen" class="screen wait"><div><strong id="reactText">BẤM BẮT ĐẦU</strong><small id="reactSub">Thử thách tốc độ phản xạ của bạn</small></div></div>
+<div class="statrow"><div class="stat"><span class="muted">Kết quả</span><b id="lastTime">— ms</b></div><div class="stat"><span class="muted">Kỷ lục cá nhân</span><b id="bestTime">— ms</b></div></div><p style="margin-top:16px"><button id="startReact">Bắt đầu</button></p></div>
+<div class="card"><h2>Luật chơi</h2><ol class="muted"><li>Nhấn Bắt đầu.</li><li>Chờ nền chuyển sang màu xanh.</li><li>Bấm vào vùng chơi ngay khi thấy màu xanh.</li><li>Thời gian thấp hơn sẽ có thứ hạng cao hơn.</li></ol><div class="note">Mẹo: Nếu bấm trước khi màn hình xanh, lượt chơi sẽ bị tính là bấm quá sớm.</div></div>
+</section>
+<section id="bridge" class="grid hidden">
+<div class="card"><span class="tag">GAME 02</span><h2>Bridge Challenge</h2><p class="muted">Chọn số trụ đỡ. Cầu phải đủ chắc để xe qua sông; sau đó cạnh tranh bằng tổng chi phí thấp nhất.</p>
+<div class="bridge"><div class="bank left"></div><div class="bank right"></div><div class="deck"></div><div id="supports"></div><div id="car" class="car">🚙</div></div>
+<label for="supportCount">Số trụ đỡ (mỗi trụ: 150 xu)</label><input id="supportCount" type="range" min="1" max="6" value="3" style="padding:0">
+<div class="statrow"><div class="stat"><span class="muted">Mặt cầu</span><b>800 xu</b></div><div class="stat"><span class="muted">Trụ đỡ</span><b id="supportCost">450 xu</b></div><div class="stat"><span class="muted">Tổng chi phí</span><b id="totalCost">1.250 xu</b></div></div>
+<p><button id="testBridge">Cho xe chạy thử</button></p><p id="bridgeResult" class="muted">Cần ít nhất 3 trụ đỡ để cầu vượt qua bài kiểm tra tải trọng.</p></div>
+<div class="card"><h2>Cách tính điểm</h2><ul class="muted"><li>Cầu đạt yêu cầu khi có từ 3 trụ đỡ trở lên.</li><li>Mặt cầu cố định: 800 xu.</li><li>Mỗi trụ đỡ: 150 xu.</li><li>Chỉ cầu vượt qua thử tải mới được ghi danh.</li><li>Chi phí thấp hơn sẽ xếp hạng cao hơn.</li></ul><div class="note">Đây là mô phỏng trò chơi đơn giản, không phải công cụ thiết kế cầu ngoài đời thực.</div></div>
+</section>
+<section id="leaderboard" class="grid hidden">
+<div class="card"><span class="tag">GLOBAL RANKING</span><h2>🏆 Bảng xếp hạng</h2><p class="muted">Thành tích tốt nhất của người chơi đã đăng nhập.</p><div class="tabs"><button class="active" data-board="reaction">Phản xạ</button><button data-board="bridge">Xây cầu</button></div><div id="boardStatus" class="muted">Đang tải bảng xếp hạng…</div><table class="board"><thead><tr><th>#</th><th>Người chơi</th><th>Thành tích</th></tr></thead><tbody id="boardRows"></tbody></table></div>
+<div class="card"><h2>Tham gia bảng xếp hạng</h2><p class="muted">Đăng nhập Google để lưu điểm trên hệ thống và xuất hiện trong bảng xếp hạng.</p><button id="login2">Đăng nhập Google</button><p class="note" style="margin-top:16px">Nếu chưa cấu hình Firebase, game vẫn chơi được trên máy này nhưng chưa thể đồng bộ bảng xếp hạng giữa nhiều người.</p></div>
+</section>
+<div class="footer">CHALLENGE ARENA • Bản khởi đầu web • Thành tích trực tuyến cần cấu hình Firebase.</div>
+</main>
+<script type="module">
+/* 1) Tạo project tại https://console.firebase.google.com
+   2) Bật Authentication > Google và tạo Firestore Database
+   3) Dán cấu hình Firebase của bạn vào firebaseConfig bên dưới.
+   4) Cấu hình domain website trong Authentication > Settings > Authorized domains.
+*/
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  appId: "YOUR_APP_ID"
+};
+let auth=null, db=null, currentUser=null, firebaseReady=false;
+const $=id=>document.getElementById(id);
+const cfgReady=!Object.values(firebaseConfig).some(v=>String(v).startsWith("YOUR_"));
+if(cfgReady){
+ try{
+  const {initializeApp}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+  const {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+  const {getFirestore,collection,query,where,orderBy,limit,getDocs,setDoc,doc}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+  const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);firebaseReady=true;
+  window.fb={GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,collection,query,where,orderBy,limit,getDocs,setDoc,doc};
+  onAuthStateChanged(auth,u=>{currentUser=u;renderUser();loadBoard(activeBoard)});
+ }catch(e){console.error(e);$("boardStatus").textContent="Không kết nối được Firebase. Kiểm tra cấu hình."}
+}else $("boardStatus").textContent="Chưa cấu hình Firebase — bảng xếp hạng trực tuyến đang ở chế độ chờ.";
+function renderUser(){
+ $("user").textContent=currentUser?(currentUser.displayName||currentUser.email):"Chưa đăng nhập";
+ $("login").classList.toggle("hidden",!!currentUser);$("login2").classList.toggle("hidden",!!currentUser);$("logout").classList.toggle("hidden",!currentUser);
+}
+async function login(){if(!firebaseReady){alert("Bạn cần cấu hình Firebase trước. Xem hướng dẫn trong file app.");return}
+ try{await window.fb.signInWithPopup(auth,new window.fb.GoogleAuthProvider())}catch(e){alert("Đăng nhập chưa thành công: "+e.message)}}
+$("login").onclick=login;$("login2").onclick=login;
+$("logout").onclick=()=>window.fb?.signOut(auth);
+let timer=null,startedAt=0,phase="idle",best=Infinity;
+function showReaction(text,sub,cls){$("reactText").textContent=text;$("reactSub").textContent=sub;$("reactScreen").className="screen "+cls}
+$("startReact").onclick=()=>{
+ clearTimeout(timer);phase="wait";showReaction("CHỜ MÀU XANH…","Đừng bấm vội!","wait");$("lastTime").textContent="— ms";
+ timer=setTimeout(()=>{phase="ready";startedAt=performance.now();showReaction("BẤM NGAY!","Chạm / nhấp vào vùng màu xanh","ready")},1200+Math.random()*3200);
+};
+$("reactScreen").onclick=async()=>{
+ if(phase==="wait"){clearTimeout(timer);phase="idle";showReaction("QUÁ SỚM!","Bạn đã bấm trước tín hiệu. Thử lại nhé.","done");return}
+ if(phase!=="ready")return;
+ const ms=Math.round(performance.now()-startedAt);phase="idle";showReaction(ms+" ms","Hoàn thành lượt chơi!","done");$("lastTime").textContent=ms+" ms";
+ if(ms<best){best=ms;$("bestTime").textContent=ms+" ms"}
+ await saveScore("reaction",ms);
+};
+let supportCount=3,activeBoard="reaction";
+function updateBridge(){
+ supportCount=+$("supportCount").value;const cost=800+supportCount*150;
+ $("supportCost").textContent=(supportCount*150).toLocaleString("vi-VN")+" xu";$("totalCost").textContent=cost.toLocaleString("vi-VN")+" xu";
+ $("supports").innerHTML="";for(let i=0;i<supportCount;i++){const el=document.createElement("div");el.className="support";el.style.left=(25+i*(50/Math.max(1,supportCount-1)))+"%";$("supports").append(el)}
+ $("car").style.left="18%";$("bridgeResult").textContent="Cầu hiện có "+supportCount+" trụ đỡ.";
+}
+$("supportCount").oninput=updateBridge;updateBridge();
+$("testBridge").onclick=async()=>{
+ const car=$("car");car.style.transition="none";car.style.left="18%";void car.offsetWidth;car.style.transition="left 1.4s linear";car.style.left="76%";
+ if(supportCount>=3){$("bridgeResult").textContent="✅ Xe qua cầu an toàn! Chi phí: "+(800+supportCount*150).toLocaleString("vi-VN")+" xu.";await saveScore("bridge",800+supportCount*150)}
+ else $("bridgeResult").textContent="❌ Cầu chưa đủ trụ đỡ và không vượt qua thử tải. Hãy thêm trụ!";
+};
+async function saveScore(game,score){
+ if(!currentUser||!firebaseReady){$("boardStatus").textContent="Điểm chưa đồng bộ: hãy đăng nhập Google và cấu hình Firebase.";return}
+ try{
+  const id=currentUser.uid+"_"+game,ref=window.fb.doc(db,"scores",id);
+  const old=await window.fb.getDocs(window.fb.query(window.fb.collection(db,"scores"),window.fb.where("uid","==",currentUser.uid),window.fb.where("game","==",game)));
+  let shouldSave=true;
+  old.forEach(d=>{const prev=d.data().score;if(game==="reaction"&&prev<=score)shouldSave=false;if(game==="bridge"&&prev<=score)shouldSave=false});
+  if(shouldSave)await window.fb.setDoc(ref,{uid:currentUser.uid,name:currentUser.displayName||"Người chơi",photo:currentUser.photoURL||"",game,score,updatedAt:Date.now()});
+  loadBoard(game);
+ }catch(e){console.error(e);$("boardStatus").textContent="Không lưu được điểm. Kiểm tra quyền Firestore."}
+}
+async function loadBoard(game=activeBoard){
+ activeBoard=game;if(!firebaseReady){$("boardStatus").textContent="Chưa cấu hình Firebase — bảng xếp hạng trực tuyến đang ở chế độ chờ.";return}
+ try{
+  const q=window.fb.query(window.fb.collection(db,"scores"),window.fb.where("game","==",game),window.fb.orderBy("score",game==="reaction"?"asc":"asc"),window.fb.limit(50));
+  const snap=await window.fb.getDocs(q);let rows=[];snap.forEach(d=>rows.push(d.data()));
+  $("boardRows").innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(r.name||"Người chơi")}</td><td>${game==="reaction"?r.score+" ms":Number(r.score).toLocaleString("vi-VN")+" xu"}</td></tr>`).join("")||'<tr><td colspan="3">Chưa có thành tích nào.</td></tr>';
+  $("boardStatus").textContent="Top "+rows.length+" thành tích";
+ }catch(e){console.error(e);$("boardStatus").textContent="Chưa đọc được bảng xếp hạng. Có thể cần tạo chỉ mục Firestore nếu được yêu cầu."}
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["reaction","bridge","leaderboard"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="leaderboard")loadBoard(activeBoard)});
+document.querySelectorAll("[data-board]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-board]").forEach(x=>x.classList.toggle("active",x===b));loadBoard(b.dataset.board)});
+</script>
+</body></html>
